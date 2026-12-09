@@ -30,11 +30,17 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 
 Escondites disponibles en la casa: habitación vacía, cochera, patio (según el tiempo; no poner ahí el vinilo), armario de la habitación (riesgo de que lo encuentre antes) y la habitación que hace de desván.
 
+## Publicación
+- Repo público https://github.com/Goxyro/carta-reyes con GitHub Pages (rama `main`, raíz).
+- URL fija del QR: https://goxyro.github.io/carta-reyes/ (no renombrar el repo o el QR impreso dejará de funcionar).
+- Tras cada cambio: `git commit` + `git push`; Pages se actualiza en ~1 minuto.
+- QR para imprimir: `qr-carta.png` / `qr-carta.svg` (ignorados en git; se regeneran con `qrencode`).
+
 ## Pendiente
 - [ ] Decidir si se cambia la frase del Quijote (parte II) por una de un libro favorito de Lucía.
 - [ ] Revisar o personalizar el texto final.
 - [ ] Quitar la línea «Versión de prueba. Respuestas: …» de la portada (está en la función `render()`, en `$("note").textContent`).
-- [ ] Publicar la web con un enlace público (por ejemplo GitHub Pages o Netlify) y generar el código QR para imprimir.
+- [x] Publicar la web con un enlace público y generar el código QR para imprimir.
 - [ ] Probarla en el móvil de principio a fin antes del día.
 
 ## Estilo
