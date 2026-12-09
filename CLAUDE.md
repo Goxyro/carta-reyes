@@ -24,9 +24,10 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 | II | Baltasar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en la habitación vacía |
 | III | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
 | IV | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
-| V | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
-| VI | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, en la habitación que hace de desván |
-| VII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario (acepta «20 de agosto», «20/08», «20-8»…). Debe ser siempre la última parte |
+| V | Baltasar | Oro, incienso y… | MIRRA | Pregunta sobre los Reyes Magos |
+| VI | Gaspar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
+| VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, en la habitación que hace de desván |
+| VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario (acepta «20 de agosto», «20/08», «20-8»…). Debe ser siempre la última parte |
 
 Escondites disponibles en la casa: habitación vacía, cochera, patio (según el tiempo; no poner ahí el vinilo), armario de la habitación (riesgo de que lo encuentre antes) y la habitación que hace de desván.
 
