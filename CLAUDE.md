@@ -25,6 +25,8 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 
 En los regalos, la palabra secreta va escrita en una etiqueta pegada al paquete (Rodrigo las pega): RINCÓN, TECLA, MAPA, HISTORIA.
 
+La carta se lee en el salón: las pistas extra deben guiar desde ahí. Rodrigo prefiere ver ejemplos y elegir antes de publicar cambios de texto. Evitar tonos tristes (p. ej. habitaciones que llevan años vacías) y no dar por hecho que Lucía duerme habitualmente en esa casa.
+
 **Orden en las partes con regalo:** primero abre el regalo y después escribe la palabra para seguir leyendo. Todas usan la misma `tarea` («Primero, abre el regalo. Después, escribe la palabra que lleva pegada…»). El texto de `regalo` se muestra después de acertar, así que no debe pedir que lo abra.
 
 ## Reglas al añadir o mover partes (decididas con Rodrigo)
