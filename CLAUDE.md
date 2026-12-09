@@ -18,7 +18,7 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 | II | Baltasar | Oro, incienso y… | MIRRA | Pregunta sobre los Reyes Magos |
 | III | Gaspar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en el dormitorio vacío desde hace años, contiguo al de Lucía |
 | IV | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
-| V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
+| V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera (no se usa para coches: es una despensa con estanterías y un frigorífico extra) |
 | VI | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
 | VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, en la habitación que hace de desván |
 | VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario |
