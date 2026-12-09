@@ -16,6 +16,7 @@
    LAYOUT: una sola columna centrada, pensada para el móvil */
 :root{color-scheme:light;--night:#0b1233;--deep:#1b2758;--gold:#c8a35a;--gold2:#e9d29a;--mute:#a9b0cc;--paper:#e8d8b4;--ink:#3a2716;--soft:#6b5338;--lacre:#8a1c1c;--holly:#2e4a2b}
 *{box-sizing:border-box;min-width:0}
+body{hyphens:manual;overflow-wrap:break-word}
 html{background:var(--night)}
 body{margin:0;min-height:100vh;overflow-x:clip;color:var(--ink);font:18px/1.5 "EB Garamond",Georgia,serif;
   background:
@@ -69,7 +70,7 @@ button,input{font:inherit}
 .num{font-size:60px;line-height:1;color:var(--lacre);text-align:center;margin:0}
 h1{font-size:36px;line-height:1.1;text-align:center;margin:4px 0 22px}
 h2{font-size:29px;line-height:1.15;text-align:center;margin:6px 0 20px}
-.clue{font-family:"IM Fell English",serif;font-size:20px;line-height:1.62;margin:0 0 18px;white-space:pre-line;hyphens:auto}
+.clue{font-family:"IM Fell English",serif;font-size:20px;line-height:1.62;margin:0 0 18px;white-space:pre-line;hyphens:manual;overflow-wrap:break-word}
 .clue::first-letter{font-size:3.4em;float:left;line-height:.82;margin:6px 10px 0 0;color:var(--lacre)}
 .sign{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 24px;text-align:right}
 .sign span{font-family:"Pinyon Script",cursive;font-size:34px;line-height:1.1}
@@ -79,7 +80,7 @@ h2{font-size:29px;line-height:1.15;text-align:center;margin:6px 0 20px}
 .task{font-style:italic;color:var(--soft);margin:0 0 10px;font-size:17px}
 .row{display:flex;gap:8px}
 input{flex:1;height:52px;padding:0 4px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-weight:500;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
-input::placeholder{color:#8f7a5c;letter-spacing:.02em;text-transform:none;font-style:italic}
+input::placeholder{font-size:18px;color:#8f7a5c;letter-spacing:.02em;text-transform:none;font-style:italic}
 input:focus{outline:none;border-bottom-color:var(--lacre)}
 .btn{height:52px;padding:0 22px;border:0;border-radius:3px;background:var(--lacre);color:#f6e7c6;font-weight:600;font-size:18px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .btn:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -246,7 +247,7 @@ function render() {
     <p class="clue">${esc(c.pista)}</p>
     <div class="sign"><span class="${c.rey.length > 12 ? "long" : ""}">${esc(c.rey)}</span>${wax("wax")}</div>
     <form id="f" autocomplete="off"><p class="task">${esc(c.tarea)}</p>
-      <div class="row"><input id="ans" aria-label="Palabra secreta" placeholder="La palabra secreta" autocapitalize="characters" spellcheck="false">
+      <div class="row"><input id="ans" aria-label="Palabra secreta" placeholder="Palabra secreta" autocapitalize="characters" spellcheck="false">
       <button class="btn" type="submit">Abrir</button></div>
       <p class="msg" id="msg" role="status"></p></form>
     <div class="hints">${(c.ayudas || []).slice(0, used).map(h => `<p class="hint">${esc(h)}</p>`).join("")}
