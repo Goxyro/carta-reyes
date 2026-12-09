@@ -21,7 +21,7 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 | Parte | Firma | Título | Respuesta | Dónde / regalo |
 |---|---|---|---|---|
 | I | Melchor | La estrella que guía | PROLOGO | Nota dentro del libro más rojo de la estantería del salón |
-| II | Gaspar | Prueba de sabiduría | QUIJOTE | Pregunta (primera frase del Quijote) |
+| II | Gaspar | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario (acepta «20 de agosto», «20/08», «20-8»…) |
 | III | Baltasar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en la habitación vacía |
 | IV | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
 | V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
@@ -37,7 +37,7 @@ Escondites disponibles en la casa: habitación vacía, cochera, patio (según el
 - QR para imprimir: `qr-carta.png` / `qr-carta.svg` (ignorados en git; se regeneran con `qrencode`).
 
 ## Pendiente
-- [ ] Decidir si se cambia la frase del Quijote (parte II) por una de un libro favorito de Lucía.
+- [x] Cambiar la pregunta del Quijote (parte II): ahora es la fecha del aniversario.
 - [ ] Revisar o personalizar el texto final.
 - [x] Quitar la línea «Versión de prueba. Respuestas: …» de la portada (está en la función `render()`, en `$("note").textContent`).
 - [x] Publicar la web con un enlace público y generar el código QR para imprimir.
