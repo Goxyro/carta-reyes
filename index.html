@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Carta de los Reyes Magos</title>
+<meta name="claude:search" content="Gymkana navideña para el móvil contada como una carta de los Reyes Magos en varias partes, dirigida a quien recibe los regalos y a su familia. Cada parte da una pista para encontrar un sitio o un regalo en casa, y se avanza escribiendo la palabra secreta. Tiene pistas extra, progreso guardado y un final firmado por Melchor, Gaspar y Baltasar. Es una búsqueda del tesoro casera.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: solemne y juguetón, como una carta real leída en voz alta ante la familia
+   IDEA: la carta de Sus Majestades, en partes; cada parte la firma un Rey y esconde una pista
+   PICTURE: la hoja de la carta, con número romano grande, firma real y sello de lacre con la estrella
+   COLOUR and TYPE: azul noche de Oriente, hoja blanca, púrpura real y oro; Literata + Figtree
+   LAYOUT: una sola columna centrada, pensada para el móvil */
+:root{color-scheme:dark;--bg:#0e1636;--bg2:#1f2c60;--page:#fffdf8;--ink:#1d2622;--soft:#5d6b65;--red:#5e2a84;--gold:#e7c068;--line:#e3ddd2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%);color:var(--page);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.num{font-family:Literata,Georgia,serif;text-wrap:balance}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:560px;margin:0 auto;padding:28px 18px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+.brand{font-family:Literata,serif;font-weight:700;font-size:18px;color:var(--gold)}
+.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+.dots i.done{background:var(--gold)}.dots i.now{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.book{position:relative;background:var(--page);color:var(--ink);border-radius:6px 18px 18px 6px;padding:30px 24px 26px;box-shadow:-8px 0 0 -2px #e9e2d4,-14px 0 0 -4px #d9d0be,0 24px 50px rgba(0,0,0,.35)}
+.book.turn{animation:turn .55s ease}
+@keyframes turn{0%{transform:perspective(900px) rotateY(-14deg);opacity:.2}100%{transform:none;opacity:1}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.kicker{font-size:14px;color:var(--soft);font-weight:600}
+.num{font-size:52px;line-height:1.05;color:var(--red);margin:2px 0 6px;font-weight:700}
+h1{font-size:34px;line-height:1.08;margin:4px 0 14px}
+h2{font-size:26px;line-height:1.15;margin:0 0 14px}
+.clue{font-family:Literata,serif;font-size:19px;line-height:1.6;margin:0 0 20px;white-space:pre-line}
+.clue::first-letter{font-size:2.1em;float:left;line-height:.9;margin:6px 8px 0 0;color:var(--red);font-weight:700}
+.task{font-size:15px;color:var(--soft);margin:0 0 10px}
+.row{display:flex;gap:8px}
+input{flex:1;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:17px;text-transform:uppercase;letter-spacing:.04em}
+input:focus{outline:none;border-color:var(--red)}
+.btn{height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+.btn:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.wide{width:100%}
+.btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red)}
+.msg{min-height:24px;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--red)}
+.hints{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
+.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
+.hint{background:#f6f1e7;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:15px}
+.seal{display:grid;place-items:center;margin:4px auto 18px;width:140px;height:140px}
+.found{font-size:15px;background:#f3ecf8;border-radius:12px;padding:12px 14px;margin:0 0 18px;color:#3f1a5a}
+.sign{font-family:Literata,serif;font-style:italic;text-align:right;color:var(--red);margin:-8px 0 20px;font-size:17px}
+.clue::first-letter{color:#a87b1f}
+.note{font-size:13px;color:rgba(255,255,255,.7);margin:18px 2px 0}
+.foot{display:flex;justify-content:center;margin-top:10px}
+.foot .link{color:rgba(255,255,255,.6)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:18px}
+.modal.on{display:grid}
+.modal .book{max-width:420px}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.snow b{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+</style>
+
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="top"><span class="brand" id="brand">Carta de los Reyes Magos</span><div class="dots" id="dots" aria-label="Progreso"></div></div>
+  <section class="book" id="book" aria-live="polite"></section>
+  <p class="note" id="note"></p>
+  <div class="foot"><button class="link" id="reset">Empezar de nuevo</button></div>
+</main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
+  <div class="book"><h2 id="mt">¿Empezar desde el principio?</h2><p class="task">Se perderá el progreso guardado en este móvil.</p>
+  <div class="row"><button class="btn ghost" id="no">Cancelar</button><button class="btn" id="yes">Sí, reiniciar</button></div></div>
+</div>
+
+<script>
+{
+/* ================= EDITA AQUÍ =================
+   Cada capítulo: título, pista (a dónde ir o qué responder), qué escribir,
+   respuestas válidas (sin importar mayúsculas ni tildes), pistas extra
+   y, si en ese sitio hay un regalo, su nombre en "regalo".
+   CONTENIDO DE EJEMPLO: cámbialo por vuestros sitios, palabras y regalos. */
+const CONFIG = {
+  para: "Lucía",
+  titulo: "Carta de los Reyes Magos",
+  intro: "Querida {para}, y querida familia que hoy la acompaña:\nSomos Melchor, Gaspar y Baltasar. Este año no hemos dejado los regalos junto a los zapatos: los hemos repartido por esta casa, y para encontrarlos harán falta ingenio, buena memoria y un poco de ayuda.\nA la familia os pedimos algo: ayudad todo lo que queráis, pero sin dar las respuestas. Además, uno de vosotros ha sido nombrado paje real en secreto.\nCada parte de esta carta esconde una palabra. Encuéntrala y escríbela para seguir leyendo.",
+  capitulos: [
+    { rey: "Melchor", titulo: "La estrella que guía",
+      pista: "Nosotros seguimos una estrella durante miles de kilómetros; tú solo tendrás que cruzar la casa. Busca el lugar donde más historias esperan a que alguien las despierte. La más roja de todas guarda nuestra primera nota.",
+      tarea: "Escribe la palabra que hay en la nota.",
+      respuestas: ["prologo"],
+      ayudas: ["Tiene baldas y muchos lomos.", "La estantería del salón."] },
+    { rey: "Gaspar", titulo: "Prueba de sabiduría",
+      pista: "Dicen que los Reyes somos sabios, y a quien recibe nuestros regalos le pedimos un poco de sabiduría también. La familia puede ayudarte.\n«En un lugar de la Mancha, de cuyo nombre no quiero acordarme…»\n¿De qué libro es esta frase?",
+      tarea: "Escribe el título (o el nombre de su protagonista).",
+      respuestas: ["quijote", "don quijote", "el quijote", "don quijote de la mancha"],
+      ayudas: ["Su autor perdió el uso de una mano en Lepanto.", "Un caballero, un escudero y unos molinos."] },
+    { rey: "Baltasar", titulo: "Para escribir y apuntar",
+      pista: "Nuestros pajes nos han contado que escribes historias y que apuntas como nadie. Por eso hemos dejado algo para las dos cosas en una habitación de esta casa que espera a que alguien vuelva a ocuparla. Hoy no está tan vacía como parece.",
+      tarea: "En el paquete hay una palabra. Escríbela… y luego ábrelo.",
+      respuestas: ["tecla"],
+      ayudas: ["Nadie duerme en ella ahora mismo.", "La habitación vacía."],
+      regalo: "Baltasar dejó aquí un teclado y un ratón nuevos. ¡Ábrelo antes de seguir leyendo!" },
+    { rey: "Melchor", titulo: "El paje real",
+      pista: "Entre los presentes hay un paje real. Lleva toda la noche disimulando, pero guarda la siguiente palabra.\nSolo os la dirá si toda la familia canta un villancico entero. Sin excusas: los Reyes os estamos escuchando.",
+      tarea: "Escribe la palabra que diga el paje real.",
+      respuestas: ["estrella"],
+      ayudas: ["Busca a quien esté más nervioso.", "Pregunta a la familia quién es el paje: no puede negarlo dos veces."] },
+    { rey: "Gaspar", titulo: "Un desierto para tu ratón",
+      pista: "Nuestros camellos necesitan desierto para avanzar; tu ratón nuevo, terreno. Lo que buscas es grande, plano y enrollado, y te espera donde descansan las ruedas cuando no hay ningún viaje.",
+      tarea: "Escribe la palabra que lleva pegada.",
+      respuestas: ["mapa"],
+      ayudas: ["Huele un poco a gasolina.", "La cochera."],
+      regalo: "Gaspar dejó aquí una alfombrilla XXL: todo un desierto para tu ratón." },
+    { rey: "Baltasar", titulo: "Canciones del norte",
+      pista: "En nuestro viaje pasamos por el norte y escuchamos a un grupo que convierte los libros de historia en canciones de metal: batallas, asedios y héroes olvidados, a todo volumen.\nPara abrir la última parte de esta carta, dinos de qué país es ese grupo.",
+      tarea: "Escribe el país.",
+      respuestas: ["suecia", "sweden"],
+      ayudas: ["Es un país nórdico.", "Su capital es Estocolmo."] },
+    { rey: "Melchor, Gaspar y Baltasar", titulo: "La banda sonora",
+      pista: "Todo viaje necesita banda sonora. La tuya es redonda, gira y suena a batalla.\nLa hemos dejado en el rincón donde esta casa guarda lo que ya no usa pero no quiere olvidar: cajas, recuerdos y polvo con historia.",
+      tarea: "Escribe la última palabra.",
+      respuestas: ["historia"],
+      ayudas: ["Es la habitación de los trastos.", "La habitación que hace de desván."],
+      regalo: "Último regalo, de parte de los tres: un vinilo de Sabaton." }
+  ],
+  final: {
+    titulo: "Misión cumplida",
+    texto: "Has encontrado todos nuestros regalos.\nOs confesamos un secreto: este año hemos tenido un ayudante muy especial. Alguien que nos contó todo lo que te gusta, nos ayudó a esconderlo todo y te quiere muchísimo. Seguro que sabes quién es.\nGracias, familia, por guardar el secreto. ¡Felices fiestas!",
+    firma: "Melchor, Gaspar y Baltasar"
+  }
+};
+/* ============================================== */
+
+const KEY = "gymkana-reyes-v1";
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim();
+const roman = n => ["I","II","III","IV","V","VI","VII","VIII","IX","X","XI","XII","XIII","XIV","XV"][n] || String(n + 1);
+const caps = CONFIG.capitulos, total = caps.length;
+
+let st = { started: false, i: 0, hints: {}, justSolved: false };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.i === "number") st = Object.assign(st, s, { justSolved: false }); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+const sealSVG = `<svg class="seal" viewBox="0 0 140 140" aria-hidden="true">
+  <path d="M70 12c10 6 22 2 30 10s4 20 10 30 6 22 0 32-2 22-10 30-20 4-30 10-22 6-32 0-22-2-30-10-4-20-10-30-6-22 0-32 2-22 10-30 20-4 30-10 22-6 32 0z" fill="#3f1a5a" transform="translate(0 4)" opacity=".35"/>
+  <path d="M70 12c10 6 22 2 30 10s4 20 10 30 6 22 0 32-2 22-10 30-20 4-30 10-22 6-32 0-22-2-30-10-4-20-10-30-6-22 0-32 2-22 10-30 20-4 30-10 22-6 32 0z" fill="#5e2a84"/>
+  <circle cx="70" cy="70" r="40" fill="none" stroke="#e7c068" stroke-opacity=".7" stroke-width="2"/>
+  <path d="M70 40l7 20h21l-17 12 6 21-17-13-17 13 6-21-17-12h21z" fill="#e7c068"/>
+  <ellipse cx="50" cy="38" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-25 50 38)"/></svg>`;
+
+function dots() {
+  $("dots").innerHTML = caps.map((_, k) => `<i class="${k < st.i ? "done" : k === st.i && st.started ? "now" : ""}"></i>`).join("");
+}
+function turn() { const b = $("book"); b.classList.remove("turn"); void b.offsetWidth; b.classList.add("turn"); }
+
+function render() {
+  dots();
+  $("brand").textContent = CONFIG.titulo;
+  const b = $("book");
+  $("note").textContent = "";
+  if (!st.started) {
+    b.innerHTML = `<p class="kicker">De Sus Majestades de Oriente</p><h1>${esc(CONFIG.titulo)}</h1>
+      <p class="clue">${esc(CONFIG.intro.replace("{para}", CONFIG.para))}</p>
+      <button class="btn wide" id="go">Abrir la carta</button>`;
+    $("note").textContent = "Versión de prueba. Respuestas: prologo, quijote, tecla, estrella, mapa, suecia, historia.";
+    $("go").onclick = () => { st.started = true; save(); turn(); render(); };
+    return;
+  }
+  if (st.i >= total) {
+    b.innerHTML = `${sealSVG}<p class="kicker" style="text-align:center">Carta completada</p>
+      <h1 style="text-align:center">${esc(CONFIG.final.titulo)}</h1>
+      <p class="clue">${esc(CONFIG.final.texto)}</p><p style="text-align:right;font-family:Literata,serif;font-size:19px;margin:0">— ${esc(CONFIG.final.firma)}</p>`;
+    snow(60);
+    return;
+  }
+  if (st.justSolved) {
+    const prev = caps[st.i - 1];
+    b.innerHTML = `${sealSVG}<p class="kicker" style="text-align:center">Parte ${roman(st.i - 1)} superada</p>
+      ${prev.regalo ? `<p class="found">${esc(prev.regalo)}</p>` : ""}
+      <button class="btn wide" id="next">${st.i < total ? "Seguir leyendo" : "Leer el final"}</button>`;
+    $("next").onclick = () => { st.justSolved = false; turn(); render(); };
+    $("next").focus();
+    return;
+  }
+  const c = caps[st.i], used = st.hints[st.i] || 0;
+  b.innerHTML = `<p class="kicker">Parte</p><div class="num">${roman(st.i)}</div>
+    <h2>${esc(c.titulo)}</h2>
+    <p class="clue">${esc(c.pista)}</p>
+    <p class="sign">— ${esc(c.rey)}</p>
+    <form id="f" autocomplete="off"><p class="task">${esc(c.tarea)}</p>
+      <div class="row"><input id="ans" aria-label="Palabra secreta" placeholder="Palabra secreta" autocapitalize="characters" spellcheck="false">
+      <button class="btn" type="submit">Abrir</button></div>
+      <p class="msg" id="msg" role="status"></p></form>
+    <div class="hints">${(c.ayudas || []).slice(0, used).map(h => `<p class="hint">${esc(h)}</p>`).join("")}
+      ${used < (c.ayudas || []).length ? `<button class="link" id="hb">${used ? "Otra pista, por favor" : "Necesito una pista"}</button>` : ""}</div>`;
+  $("f").onsubmit = e => {
+    e.preventDefault();
+    const v = norm($("ans").value);
+    if (!v) return;
+    if (c.respuestas.map(norm).includes(v)) {
+      st.i++; st.justSolved = true; save(); turn(); render(); snow(25);
+    } else {
+      $("msg").textContent = ["Casi… vuelve a intentarlo.", "Esa no es. ¿Seguro que es ahí?", "Mmm, no. Prueba a pedir una pista."][Math.floor(Math.random() * 3)];
+      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+    }
+  };
+  const hb = $("hb");
+  if (hb) hb.onclick = () => { st.hints[st.i] = used + 1; save(); render(); };
+}
+
+function snow(n) {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const s = $("snow");
+  for (let k = 0; k < n; k++) {
+    const f = document.createElement("b");
+    const size = 4 + Math.random() * 7;
+    f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${4 + Math.random() * 5}s;animation-delay:${Math.random() * 2}s;background:${Math.random() < .2 ? "#e9c46a" : "#fff"}`;
+    s.appendChild(f);
+    setTimeout(() => f.remove(), 12000);
+  }
+}
+
+$("reset").onclick = () => { $("modal").classList.add("on"); $("no").focus(); };
+$("no").onclick = () => $("modal").classList.remove("on");
+$("yes").onclick = () => { st = { started: false, i: 0, hints: {}, justSolved: false }; save(); $("modal").classList.remove("on"); turn(); render(); };
+document.addEventListener("keydown", e => { if (e.key === "Escape") $("modal").classList.remove("on"); });
+
+render();
+snow(12);
+}
+</script>
+</body>
+</html>
