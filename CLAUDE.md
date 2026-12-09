@@ -16,7 +16,7 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 |---|---|---|---|---|
 | I | Melchor | Un rincón entre libros | RINCON | 🎁 Book nook, en la estantería del salón |
 | II | Baltasar | Oro, incienso y… | MIRRA | Pregunta sobre los Reyes Magos |
-| III | Gaspar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en la habitación vacía |
+| III | Gaspar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en el dormitorio vacío desde hace años, contiguo al de Lucía |
 | IV | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
 | V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
 | VI | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
@@ -43,7 +43,7 @@ Preguntas sobre los Reyes Magos que se propusieron y aún no se han usado:
 - ¿Cuál de los Reyes es el más anciano, el de barba blanca? → MELCHOR (con gracia si la firma Gaspar)
 - ¿En qué animales viajan los Reyes? → CAMELLOS
 
-Escondites ya usados: estantería del salón, habitación vacía, cochera y la habitación que hace de desván. Libres: patio (según el tiempo; nada delicado), armario de la habitación (riesgo de que lo encuentre antes). También se pueden repetir habitaciones u otros sitios que proponga Rodrigo.
+Escondites ya usados: estantería del salón, dormitorio vacío (contiguo al de Lucía), cochera y la habitación que hace de desván. Libres: patio (según el tiempo; nada delicado), armario del dormitorio de Lucía (riesgo de que lo encuentre antes). También se pueden repetir habitaciones u otros sitios que proponga Rodrigo.
 
 ## Estructura del proyecto
 - `index.html`: toda la web en un solo archivo (HTML + CSS + JS, sin dependencias salvo Google Fonts).
