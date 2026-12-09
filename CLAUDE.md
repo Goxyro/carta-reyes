@@ -25,10 +25,12 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 
 En los regalos, la palabra secreta va escrita en una etiqueta pegada al paquete (Rodrigo las pega): RINCÓN, TECLA, MAPA, HISTORIA.
 
+**Orden en las partes con regalo:** primero abre el regalo y después escribe la palabra para seguir leyendo. Todas usan la misma `tarea` («Primero, abre el regalo. Después, escribe la palabra que lleva pegada…»). El texto de `regalo` se muestra después de acertar, así que no debe pedir que lo abra.
+
 ## Reglas al añadir o mover partes (decididas con Rodrigo)
 - **La pregunta del aniversario es siempre la última parte.** Las nuevas van antes.
 - **Alternar regalo y pregunta.** Si se añade un regalo, se añade también una pregunta, o se reordena para que no queden dos regalos seguidos.
-- **Firmas:** repartir entre Melchor, Gaspar y Baltasar sin repetir el mismo rey en dos partes seguidas. El texto de `regalo` nombra al rey que firma («Gaspar dejó aquí…»): si cambia la firma, cambiarlo también. La parte de la mirra la firma siempre Baltasar (fue quien la llevó, según la tradición: Melchor el oro y Gaspar el incienso). Las dos últimas partes las firman los tres.
+- **Firmas:** repartir entre Melchor, Gaspar y Baltasar sin repetir el mismo rey en dos partes seguidas. El texto de `regalo` nombra al rey que firma («Gaspar te ha dejado…»): si cambia la firma, cambiarlo también. La parte de la mirra la firma siempre Baltasar (fue quien la llevó, según la tradición: Melchor el oro y Gaspar el incienso). Las dos últimas partes las firman los tres.
 - **No repetir respuestas.** Ya usadas: RINCON, MIRRA, TECLA, ESTRELLA, MAPA, SUECIA, HISTORIA y la fecha.
 - Si una pista dice «la última parte» o «el último regalo», revisarla al reordenar.
 - Antes de escribir una parte con regalo, preguntar a Rodrigo **qué es y dónde lo esconde**; proponer la palabra secreta.
