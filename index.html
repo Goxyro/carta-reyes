@@ -131,12 +131,7 @@ const CONFIG = {
       tarea: "Primero, abre el regalo. Después, escribe la palabra que lleva pegada para seguir leyendo la carta.",
       respuestas: ["historia"],
       ayudas: ["Allí hay más armarios que en ningún otro sitio de la casa.", "No está dentro de ningún armario: mira encima de ellos."],
-      regalo: "Último regalo, de parte de los tres: un vinilo de Sabaton." },
-    { rey: "Melchor, Gaspar y Baltasar", titulo: "Prueba de memoria",
-      pista: "Ya casi está: solo nos queda una última pregunta. Dicen que los Reyes somos sabios, pero hay cosas que ni toda la sabiduría de Oriente puede saber: solo las guarda el corazón. Por eso esta prueba no es de sabiduría, sino de memoria.\n¿Qué día empezó tu historia con Rodrigo?\nLa familia puede ayudarte… si se acuerda.",
-      tarea: "Escribe el día y el mes de vuestro aniversario.",
-      respuestas: ["20 de agosto", "20 agosto", "agosto 20", "veinte de agosto", "veinte agosto", "2008", "208", "20 08", "20 8", "0820", "820", "08 20", "8 20"],
-      ayudas: ["Fue en pleno verano, con mucho calor.", "Fue en agosto, y el día es un número redondo."] }
+      regalo: "Último regalo, de parte de los tres: un vinilo de Sabaton." }
   ],
   final: {
     titulo: "Misión cumplida",
@@ -146,7 +141,7 @@ const CONFIG = {
 };
 /* ============================================== */
 
-const KEY = "gymkana-reyes-v3";
+const KEY = "gymkana-reyes-v4";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim();

@@ -2,7 +2,7 @@
 
 Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvil a la que se llega escaneando un código QR: una carta de los Reyes Magos dividida en partes. Cada parte da una pista para encontrar un regalo escondido en casa de la familia de Lucía, o hace una pregunta, y para avanzar hay que escribir una palabra secreta. La familia está presente durante el juego y la carta también se dirige a ella.
 
-**Estado (2026-12-09):** las 8 partes actuales están aprobadas por Rodrigo. Está publicada y el QR ya funciona. La idea es ir añadiendo más regalos y preguntas en futuras sesiones.
+**Estado (2026-12-09):** las 7 partes actuales están aprobadas por Rodrigo. Está publicada y el QR ya funciona. La idea es ir añadiendo más regalos y preguntas en futuras sesiones.
 
 ## Sobre Lucía (para el tono y las ideas)
 - Le encanta leer (ya tiene e-reader y sello de libros).
@@ -21,7 +21,6 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 | V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera (no se usa para coches: es una despensa con estanterías y un frigorífico extra) |
 | VI | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
 | VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, encima de uno de los armarios de la habitación que hace de desván (llena de armarios) |
-| VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario |
 
 En los regalos, la palabra secreta va escrita en una etiqueta pegada al paquete (Rodrigo las pega): RINCÓN, TECLA, MAPA, HISTORIA.
 
@@ -30,15 +29,17 @@ La carta se lee en el salón: las pistas extra deben guiar desde ahí. Rodrigo p
 **Orden en las partes con regalo:** primero abre el regalo y después escribe la palabra para seguir leyendo. Todas usan la misma `tarea` («Primero, abre el regalo. Después, escribe la palabra que lleva pegada…»). El texto de `regalo` se muestra después de acertar, así que no debe pedir que lo abra.
 
 ## Reglas al añadir o mover partes (decididas con Rodrigo)
-- **La pregunta del aniversario es siempre la última parte.** Las nuevas van antes.
+- **La última parte es el vinilo de Sabaton** («Último regalo, de parte de los tres»). Si se añade algo después, cambiar ese texto.
 - **Alternar regalo y pregunta.** Si se añade un regalo, se añade también una pregunta, o se reordena para que no queden dos regalos seguidos.
-- **Firmas:** repartir entre Melchor, Gaspar y Baltasar sin repetir el mismo rey en dos partes seguidas. El texto de `regalo` nombra al rey que firma («Gaspar te ha dejado…»): si cambia la firma, cambiarlo también. La parte de la mirra la firma siempre Baltasar (fue quien la llevó, según la tradición: Melchor el oro y Gaspar el incienso). Las dos últimas partes las firman los tres.
-- **No repetir respuestas.** Ya usadas: RINCON, MIRRA, TECLA, ESTRELLA, MAPA, SUECIA, HISTORIA y la fecha.
+- **Firmas:** repartir entre Melchor, Gaspar y Baltasar sin repetir el mismo rey en dos partes seguidas. El texto de `regalo` nombra al rey que firma («Gaspar te ha dejado…»): si cambia la firma, cambiarlo también. La parte de la mirra la firma siempre Baltasar (fue quien la llevó, según la tradición: Melchor el oro y Gaspar el incienso). La última parte la firman los tres.
+- **No repetir respuestas.** Ya usadas: RINCON, MIRRA, TECLA, ESTRELLA, MAPA, SUECIA, HISTORIA.
 - Si una pista dice «la última parte» o «el último regalo», revisarla al reordenar.
 - Antes de escribir una parte con regalo, preguntar a Rodrigo **qué es y dónde lo esconde**; proponer la palabra secreta.
-- Al cambiar el orden o el número de partes, subir la clave de `localStorage` (ahora `gymkana-reyes-v3` → `v4`, en `const KEY` de `index.html`) y actualizar esta tabla.
+- Al cambiar el orden o el número de partes, subir la clave de `localStorage` (ahora `gymkana-reyes-v4` → `v5`, en `const KEY` de `index.html`) y actualizar esta tabla.
 
 ## Ideas guardadas para futuras partes
+- Pregunta del aniversario (20 de agosto): estuvo como última parte y Rodrigo la quitó porque sobraba con los regalos actuales. Respuestas que aceptaba: "20 de agosto", "20 agosto", "agosto 20", "veinte de agosto", "veinte agosto", "2008", "208", "20 08", "20 8", "0820", "820", "08 20", "8 20".
+
 Preguntas sobre los Reyes Magos que se propusieron y aún no se han usado:
 - ¿Qué se esconde dentro del roscón y obliga a pagarlo a quien le toca? → HABA (podría haber roscón de verdad)
 - ¿Qué rey quería encontrar al Niño antes que los Reyes? → HERODES
@@ -56,7 +57,7 @@ Escondites ya usados: estantería del salón, dormitorio vacío (contiguo al de 
   - `intro`: texto de la portada (`{para}` se sustituye por el nombre). Menciona al paje real.
   - `capitulos`: array de partes. Campos: `rey` (firma), `titulo`, `pista` (`\n` = salto de párrafo), `tarea`, `respuestas` (array), `ayudas` (pistas extra que se revelan una a una; se usan dos) y `regalo` (opcional: mensaje al abrir un regalo).
   - `final`: título, texto y firma del final.
-- Comparación de respuestas (`norm`): ignora mayúsculas, tildes y espacios repetidos, y **borra los signos sin dejar espacio** («20/08» → «2008»). Por eso la parte del aniversario lista variantes numéricas («2008», «208», «0820»…).
+- Comparación de respuestas (`norm`): ignora mayúsculas, tildes y espacios repetidos, y **borra los signos sin dejar espacio** («20/08» → «2008»). Si una respuesta es una fecha o tiene signos, listar variantes («2008», «208», «0820»…).
 - Botón «Empezar de nuevo» con diálogo propio (no usar alert/confirm).
 
 ## Flujo de trabajo
