@@ -20,7 +20,7 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 | IV | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
 | V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera (no se usa para coches: es una despensa con estanterías y un frigorífico extra) |
 | VI | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
-| VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, en la habitación que hace de desván |
+| VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, encima de uno de los armarios de la habitación que hace de desván (llena de armarios) |
 | VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario |
 
 En los regalos, la palabra secreta va escrita en una etiqueta pegada al paquete (Rodrigo las pega): RINCÓN, TECLA, MAPA, HISTORIA.
