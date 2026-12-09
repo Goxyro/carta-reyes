@@ -85,5 +85,7 @@ Escondites ya usados: estantería del salón, dormitorio vacío (contiguo al de 
   - Colores: tinta sepia #3a2716, lacre #8a1c1c (números, capitular, botón, sellos), acebo #2e4a2b (pistas extra), oro viejo #c8a35a / #e9d29a (cabecera, progreso en rombos).
   - Tipografías: IM Fell English (carta y títulos), EB Garamond (interfaz), Pinyon Script (solo firmas).
   - Cada parte lleva la firma manuscrita con un sello de lacre (`wax("wax")`); las pantallas de regalo y final, un lacre grande (`sealSVG`).
-  - Móvil primero, una sola columna.
+  - Móvil primero, una sola columna. Móvil principal: **iPhone 17 (Safari, 402 × 874 pt)**, pero debe verse bien en cualquier pantalla (probado a 320, 402, 820 y 1280 px de ancho).
+  - Ajustes para iPhone: `viewport-fit=cover` y márgenes `env(safe-area-inset-*)` (Dynamic Island y barra de inicio), `100dvh`, `theme-color`, sin fondo `fixed`, input de 20 px (iOS hace zoom si es < 16 px) sin autocorrección.
+  - Tamaños de letra y márgenes fluidos con `clamp()`. Sin guiones al partir palabras (`hyphens:manual`).
 - Las maquetas que se compararon (A pergamino, B noche, C postal vintage y A+B) están en `maquetas/` (ignorada en git, no se publica).
