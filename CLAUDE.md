@@ -1,21 +1,15 @@
 # Gymkana «Carta de los Reyes Magos» para Lucía
 
-Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvil a la que se llega escaneando un código QR: una carta de los Reyes Magos dividida en partes. Cada parte da una pista para encontrar un sitio o un regalo escondido en casa de la familia de Lucía, y para avanzar hay que escribir una palabra secreta. La familia está presente durante el juego y la carta también se dirige a ella.
+Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvil a la que se llega escaneando un código QR: una carta de los Reyes Magos dividida en partes. Cada parte da una pista para encontrar un regalo escondido en casa de la familia de Lucía, o hace una pregunta, y para avanzar hay que escribir una palabra secreta. La familia está presente durante el juego y la carta también se dirige a ella.
+
+**Estado (2026-12-09):** las 8 partes actuales están aprobadas por Rodrigo. Está publicada y el QR ya funciona. La idea es ir añadiendo más regalos y preguntas en futuras sesiones.
 
 ## Sobre Lucía (para el tono y las ideas)
 - Le encanta leer (ya tiene e-reader y sello de libros).
 - Juega en PC, pero los regalos temáticos de Valorant NO le interesan: no usar Valorant.
+- Le gusta Sabaton (por eso el vinilo).
+- Aniversario con Rodrigo: 20 de agosto.
 - La celebración es en familia, en casa de su familia.
-
-## Estructura del proyecto
-- `index.html`: toda la web en un solo archivo (HTML + CSS + JS, sin dependencias salvo Google Fonts).
-- Todo el contenido editable está en el objeto `CONFIG`, al principio del `<script>`:
-  - `para`: nombre de la destinataria («Lucía»).
-  - `intro`: texto de la portada (`{para}` se sustituye por el nombre).
-  - `capitulos`: array de partes. Campos: `rey` (firma), `titulo`, `pista`, `tarea`, `respuestas` (array; la comparación ignora mayúsculas, tildes y signos), `ayudas` (pistas extra que se revelan una a una) y `regalo` (opcional: mensaje al encontrar un regalo).
-  - `final`: título, texto y firma del final.
-- El progreso se guarda en `localStorage` con la clave `gymkana-reyes-v3` (si se cambia la estructura, cambiar la clave para que no se mezcle con progreso antiguo).
-- Botón «Empezar de nuevo» con diálogo propio (no usar alert/confirm).
 
 ## Partes actuales y respuestas
 | Parte | Firma | Título | Respuesta | Dónde / regalo |
@@ -27,23 +21,54 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
 | V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
 | VI | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
 | VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, en la habitación que hace de desván |
-| VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario (acepta «20 de agosto», «20/08», «20-8»…). Debe ser siempre la última parte |
+| VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario |
 
-Las partes alternan regalo y pregunta.
+En los regalos, la palabra secreta va escrita en una etiqueta pegada al paquete (Rodrigo las pega): RINCÓN, TECLA, MAPA, HISTORIA.
 
-Escondites disponibles en la casa: habitación vacía, cochera, patio (según el tiempo; no poner ahí el vinilo), armario de la habitación (riesgo de que lo encuentre antes) y la habitación que hace de desván.
+## Reglas al añadir o mover partes (decididas con Rodrigo)
+- **La pregunta del aniversario es siempre la última parte.** Las nuevas van antes.
+- **Alternar regalo y pregunta.** Si se añade un regalo, se añade también una pregunta, o se reordena para que no queden dos regalos seguidos.
+- **Firmas:** repartir entre Melchor, Gaspar y Baltasar sin repetir el mismo rey en dos partes seguidas. El texto de `regalo` nombra al rey que firma («Gaspar dejó aquí…»): si cambia la firma, cambiarlo también. La parte de la mirra la firma siempre Baltasar (fue quien la llevó, según la tradición: Melchor el oro y Gaspar el incienso). Las dos últimas partes las firman los tres.
+- **No repetir respuestas.** Ya usadas: RINCON, MIRRA, TECLA, ESTRELLA, MAPA, SUECIA, HISTORIA y la fecha.
+- Si una pista dice «la última parte» o «el último regalo», revisarla al reordenar.
+- Antes de escribir una parte con regalo, preguntar a Rodrigo **qué es y dónde lo esconde**; proponer la palabra secreta.
+- Al cambiar el orden o el número de partes, subir la clave de `localStorage` (ahora `gymkana-reyes-v3` → `v4`, en `const KEY` de `index.html`) y actualizar esta tabla.
+
+## Ideas guardadas para futuras partes
+Preguntas sobre los Reyes Magos que se propusieron y aún no se han usado:
+- ¿Qué se esconde dentro del roscón y obliga a pagarlo a quien le toca? → HABA (podría haber roscón de verdad)
+- ¿Qué rey quería encontrar al Niño antes que los Reyes? → HERODES
+- ¿Cómo se llama el desfile de la tarde del 5 de enero? → CABALGATA
+- ¿Qué traen los Reyes a quien se ha portado mal? → CARBON
+- ¿Cuál de los Reyes es el más anciano, el de barba blanca? → MELCHOR (con gracia si la firma Gaspar)
+- ¿En qué animales viajan los Reyes? → CAMELLOS
+
+Escondites ya usados: estantería del salón, habitación vacía, cochera y la habitación que hace de desván. Libres: patio (según el tiempo; nada delicado), armario de la habitación (riesgo de que lo encuentre antes). También se pueden repetir habitaciones u otros sitios que proponga Rodrigo.
+
+## Estructura del proyecto
+- `index.html`: toda la web en un solo archivo (HTML + CSS + JS, sin dependencias salvo Google Fonts).
+- Todo el contenido editable está en el objeto `CONFIG`, al principio del `<script>`:
+  - `para`: nombre de la destinataria («Lucía»).
+  - `intro`: texto de la portada (`{para}` se sustituye por el nombre). Menciona al paje real.
+  - `capitulos`: array de partes. Campos: `rey` (firma), `titulo`, `pista` (`\n` = salto de párrafo), `tarea`, `respuestas` (array), `ayudas` (pistas extra que se revelan una a una; se usan dos) y `regalo` (opcional: mensaje al abrir un regalo).
+  - `final`: título, texto y firma del final.
+- Comparación de respuestas (`norm`): ignora mayúsculas, tildes y espacios repetidos, y **borra los signos sin dejar espacio** («20/08» → «2008»). Por eso la parte del aniversario lista variantes numéricas («2008», «208», «0820»…).
+- Botón «Empezar de nuevo» con diálogo propio (no usar alert/confirm).
+
+## Flujo de trabajo
+1. Editar `CONFIG` en `index.html` (y esta documentación si cambian las partes).
+2. Comprobar que el `CONFIG` es JS válido y ver el orden:
+   `node -e "$(sed -n '/^const CONFIG = {/,/^};/p' index.html); for (const c of CONFIG.capitulos) console.log(c.rey, '|', c.titulo, '|', c.respuestas[0], c.regalo ? '🎁' : '')"`
+3. `git commit` (en español) + `git push`. GitHub Pages se actualiza en ~1 minuto; comprobar con `curl -s "https://goxyro.github.io/carta-reyes/?$RANDOM" | grep …`.
 
 ## Publicación
-- Repo público https://github.com/Goxyro/carta-reyes con GitHub Pages (rama `main`, raíz).
+- Repo público https://github.com/Goxyro/carta-reyes con GitHub Pages (rama `main`, raíz). Rodrigo aceptó que sea público y que las respuestas se vean en el código; no quiere cifrado ni hosting privado.
 - URL fija del QR: https://goxyro.github.io/carta-reyes/ (no renombrar el repo o el QR impreso dejará de funcionar).
-- Tras cada cambio: `git commit` + `git push`; Pages se actualiza en ~1 minuto.
-- QR para imprimir: `qr-carta.png` / `qr-carta.svg` (ignorados en git; se regeneran con `qrencode`).
+- QR para imprimir: `qr-carta.png` / `qr-carta.svg` (ignorados en git). Regenerar: `qrencode -s 32 -m 4 -l M -t SVG -o qr-carta.svg "https://goxyro.github.io/carta-reyes/"`.
 
 ## Pendiente
-- [x] Cambiar la pregunta del Quijote (parte II): ahora es la fecha del aniversario.
-- [ ] Revisar o personalizar el texto final.
-- [x] Quitar la línea «Versión de prueba. Respuestas: …» de la portada (está en la función `render()`, en `$("note").textContent`).
-- [x] Publicar la web con un enlace público y generar el código QR para imprimir.
+- [ ] Añadir más regalos y preguntas (ver reglas e ideas arriba).
+- [ ] Revisar o personalizar el texto final (`CONFIG.final`; ahora revela que hubo «un ayudante muy especial»).
 - [ ] Probarla en el móvil de principio a fin antes del día.
 
 ## Estilo
