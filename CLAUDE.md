@@ -39,7 +39,7 @@ Escondites disponibles en la casa: habitación vacía, cochera, patio (según el
 ## Pendiente
 - [ ] Decidir si se cambia la frase del Quijote (parte II) por una de un libro favorito de Lucía.
 - [ ] Revisar o personalizar el texto final.
-- [ ] Quitar la línea «Versión de prueba. Respuestas: …» de la portada (está en la función `render()`, en `$("note").textContent`).
+- [x] Quitar la línea «Versión de prueba. Respuestas: …» de la portada (está en la función `render()`, en `$("note").textContent`).
 - [x] Publicar la web con un enlace público y generar el código QR para imprimir.
 - [ ] Probarla en el móvil de principio a fin antes del día.
 

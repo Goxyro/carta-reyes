@@ -172,7 +172,6 @@ function render() {
     b.innerHTML = `<p class="kicker">De Sus Majestades de Oriente</p><h1>${esc(CONFIG.titulo)}</h1>
       <p class="clue">${esc(CONFIG.intro.replace("{para}", CONFIG.para))}</p>
       <button class="btn wide" id="go">Abrir la carta</button>`;
-    $("note").textContent = "Versión de prueba. Respuestas: prologo, quijote, tecla, estrella, mapa, suecia, historia.";
     $("go").onclick = () => { st.started = true; save(); turn(); render(); };
     return;
   }
