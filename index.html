@@ -98,11 +98,6 @@ const CONFIG = {
       tarea: "Escribe la palabra que hay en la nota.",
       respuestas: ["prologo"],
       ayudas: ["Tiene baldas y muchos lomos.", "La estantería del salón."] },
-    { rey: "Gaspar", titulo: "Prueba de memoria",
-      pista: "Dicen que los Reyes somos sabios, pero hay cosas que ni toda la sabiduría de Oriente puede saber: solo las guarda el corazón. Por eso esta prueba no es de sabiduría, sino de memoria.\n¿Qué día empezó tu historia con Rodrigo?\nLa familia puede ayudarte… si se acuerda.",
-      tarea: "Escribe el día y el mes de vuestro aniversario.",
-      respuestas: ["20 de agosto", "20 agosto", "agosto 20", "veinte de agosto", "veinte agosto", "2008", "208", "20 08", "20 8", "0820", "820", "08 20", "8 20"],
-      ayudas: ["Fue en pleno verano, con mucho calor.", "Fue en agosto, y el día es un número redondo."] },
     { rey: "Baltasar", titulo: "Para escribir y apuntar",
       pista: "Nuestros pajes nos han contado que escribes historias y que apuntas como nadie. Por eso hemos dejado algo para las dos cosas en una habitación de esta casa que espera a que alguien vuelva a ocuparla. Hoy no está tan vacía como parece.",
       tarea: "En el paquete hay una palabra. Escríbela… y luego ábrelo.",
@@ -121,16 +116,21 @@ const CONFIG = {
       ayudas: ["Huele un poco a gasolina.", "La cochera."],
       regalo: "Gaspar dejó aquí una alfombrilla XXL: todo un desierto para tu ratón." },
     { rey: "Baltasar", titulo: "Canciones del norte",
-      pista: "En nuestro viaje pasamos por el norte y escuchamos a un grupo que convierte los libros de historia en canciones de metal: batallas, asedios y héroes olvidados, a todo volumen.\nPara abrir la última parte de esta carta, dinos de qué país es ese grupo.",
+      pista: "En nuestro viaje pasamos por el norte y escuchamos a un grupo que convierte los libros de historia en canciones de metal: batallas, asedios y héroes olvidados, a todo volumen.\nPara abrir la siguiente parte de esta carta, dinos de qué país es ese grupo.",
       tarea: "Escribe el país.",
       respuestas: ["suecia", "sweden"],
       ayudas: ["Es un país nórdico.", "Su capital es Estocolmo."] },
     { rey: "Melchor, Gaspar y Baltasar", titulo: "La banda sonora",
       pista: "Todo viaje necesita banda sonora. La tuya es redonda, gira y suena a batalla.\nLa hemos dejado en el rincón donde esta casa guarda lo que ya no usa pero no quiere olvidar: cajas, recuerdos y polvo con historia.",
-      tarea: "Escribe la última palabra.",
+      tarea: "En el paquete hay una palabra. Escríbela… y luego ábrelo.",
       respuestas: ["historia"],
       ayudas: ["Es la habitación de los trastos.", "La habitación que hace de desván."],
-      regalo: "Último regalo, de parte de los tres: un vinilo de Sabaton." }
+      regalo: "Último regalo, de parte de los tres: un vinilo de Sabaton." },
+    { rey: "Melchor, Gaspar y Baltasar", titulo: "Prueba de memoria",
+      pista: "Ya casi está: solo nos queda una última pregunta. Dicen que los Reyes somos sabios, pero hay cosas que ni toda la sabiduría de Oriente puede saber: solo las guarda el corazón. Por eso esta prueba no es de sabiduría, sino de memoria.\n¿Qué día empezó tu historia con Rodrigo?\nLa familia puede ayudarte… si se acuerda.",
+      tarea: "Escribe el día y el mes de vuestro aniversario.",
+      respuestas: ["20 de agosto", "20 agosto", "agosto 20", "veinte de agosto", "veinte agosto", "2008", "208", "20 08", "20 8", "0820", "820", "08 20", "8 20"],
+      ayudas: ["Fue en pleno verano, con mucho calor.", "Fue en agosto, y el día es un número redondo."] }
   ],
   final: {
     titulo: "Misión cumplida",
@@ -140,7 +140,7 @@ const CONFIG = {
 };
 /* ============================================== */
 
-const KEY = "gymkana-reyes-v1";
+const KEY = "gymkana-reyes-v2";
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9ñ ]/g, "").replace(/\s+/g, " ").trim();
