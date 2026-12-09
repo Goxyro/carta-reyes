@@ -6,17 +6,26 @@
 <title>Carta de los Reyes Magos</title>
 <meta name="claude:search" content="Gymkana navideña para el móvil contada como una carta de los Reyes Magos en varias partes, dirigida a quien recibe los regalos y a su familia. Cada parte da una pista para encontrar un sitio o un regalo en casa, y se avanza escribiendo la palabra secreta. Tiene pistas extra, progreso guardado y un final firmado por Melchor, Gaspar y Baltasar. Es una búsqueda del tesoro casera.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=EB+Garamond:wght@400;500;600&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 /* VOICE: solemne y juguetón, como una carta real leída en voz alta ante la familia
    IDEA: la carta de Sus Majestades, en partes; cada parte la firma un Rey y esconde una pista
-   PICTURE: la hoja de la carta, con número romano grande, firma real y sello de lacre con la estrella
-   COLOUR and TYPE: azul noche de Oriente, hoja blanca, púrpura real y oro; Literata + Figtree
+   PICTURE: un pergamino antiguo, de bordes rotos y puntas quemadas, bajo el cielo de la noche de Reyes y la estrella de Belén
+   COLOUR: noche #0b1233, oro viejo #c8a35a, pergamino #e8d8b4, tinta sepia #3a2716, lacre #8a1c1c, acebo #2e4a2b
+   TYPE: IM Fell English (carta y títulos), EB Garamond (interfaz), Pinyon Script (solo firmas)
    LAYOUT: una sola columna centrada, pensada para el móvil */
-:root{color-scheme:dark;--bg:#0e1636;--bg2:#1f2c60;--page:#fffdf8;--ink:#1d2622;--soft:#5d6b65;--red:#5e2a84;--gold:#e7c068;--line:#e3ddd2}
+:root{color-scheme:light;--night:#0b1233;--deep:#1b2758;--gold:#c8a35a;--gold2:#e9d29a;--mute:#a9b0cc;--paper:#e8d8b4;--ink:#3a2716;--soft:#6b5338;--lacre:#8a1c1c;--holly:#2e4a2b}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 60%);color:var(--page);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:Literata,Georgia,serif;text-wrap:balance}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;overflow-x:clip;color:var(--ink);font:18px/1.5 "EB Garamond",Georgia,serif;
+  background:
+  radial-gradient(1px 1px at 12% 8%,#fff 50%,transparent 51%),radial-gradient(1px 1px at 82% 5%,#fff 50%,transparent 51%),
+  radial-gradient(1.5px 1.5px at 30% 14%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 66% 16%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 93% 40%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 4% 52%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 96% 78%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 3% 90%,#fff 50%,transparent 51%),
+  radial-gradient(1px 1px at 48% 3%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 22% 30%,#fff7 50%,transparent 51%),
+  radial-gradient(90% 50% at 50% 0%,var(--deep),var(--night) 70%) fixed}
+h1,h2,.num{font-family:"IM Fell English",Georgia,serif;font-weight:400;text-wrap:balance}
 button,input{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -24,60 +33,98 @@ button,input{font:inherit}
 <body>
 
 <style>
-.wrap{max-width:560px;margin:0 auto;padding:28px 18px 40px}
-.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-.brand{font-family:Literata,serif;font-weight:700;font-size:18px;color:var(--gold)}
-.dots{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-.dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
-.dots i.done{background:var(--gold)}.dots i.now{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-.book{position:relative;background:var(--page);color:var(--ink);border-radius:6px 18px 18px 6px;padding:30px 24px 26px;box-shadow:-8px 0 0 -2px #e9e2d4,-14px 0 0 -4px #d9d0be,0 24px 50px rgba(0,0,0,.35)}
-.book.turn{animation:turn .55s ease}
-@keyframes turn{0%{transform:perspective(900px) rotateY(-14deg);opacity:.2}100%{transform:none;opacity:1}}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 30px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 6px 0}
+.brand{font-family:"IM Fell English",serif;font-style:italic;font-size:17px;color:var(--gold2)}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.dots i{width:7px;height:7px;transform:rotate(45deg);background:rgba(255,255,255,.22)}
+.dots i.done{background:var(--gold)}.dots i.now{background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+.star{display:block;width:84px;margin:10px auto -50px;position:relative;z-index:2;filter:drop-shadow(0 0 12px rgba(233,210,154,.75))}
+
+/* La hoja: capas de fondo con bordes rotos (filtros SVG #torn) y el contenido encima, sin deformar */
+.page{position:relative;isolation:isolate}
+.page.turn{animation:turn .55s ease}
+@keyframes turn{0%{transform:perspective(900px) rotateX(8deg) translateY(10px);opacity:.15}100%{transform:none;opacity:1}}
 .shake{animation:shake .4s}
 @keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
-.kicker{font-size:14px;color:var(--soft);font-weight:600}
-.num{font-size:52px;line-height:1.05;color:var(--red);margin:2px 0 6px;font-weight:700}
-h1{font-size:34px;line-height:1.08;margin:4px 0 14px}
-h2{font-size:26px;line-height:1.15;margin:0 0 14px}
-.clue{font-family:Literata,serif;font-size:19px;line-height:1.6;margin:0 0 20px;white-space:pre-line}
-.clue::first-letter{font-size:2.1em;float:left;line-height:.9;margin:6px 8px 0 0;color:var(--red);font-weight:700}
-.task{font-size:15px;color:var(--soft);margin:0 0 10px}
+.sheet{position:absolute;inset:0;z-index:-1;filter:drop-shadow(0 26px 40px rgba(0,0,0,.55))}
+.sheet>div{position:absolute}
+.burn{inset:-5px;background:radial-gradient(120% 100% at 50% 50%,#5a3515 60%,#2a1606 85%,#120903);filter:url(#torn-b);border-radius:6px}
+.paper{inset:0;filter:url(#torn);
+  background-color:var(--paper);
+  background-image:
+    radial-gradient(circle at 0 0,#140a03 0,#2e1a09 16px,rgba(84,48,16,.85) 30px,rgba(120,78,30,.35) 52px,transparent 78px),
+    radial-gradient(circle at 100% 100%,#140a03 0,#2e1a09 22px,rgba(84,48,16,.85) 40px,rgba(120,78,30,.35) 66px,transparent 96px),
+    radial-gradient(circle at 100% 0,rgba(46,26,9,.9) 0,rgba(110,70,26,.45) 22px,transparent 46px),
+    radial-gradient(circle at 0 100%,rgba(84,48,16,.55) 0,transparent 40px),
+    radial-gradient(35% 18% at 88% 30%,rgba(140,95,40,.22),transparent 70%),
+    radial-gradient(30% 14% at 12% 72%,rgba(140,95,40,.2),transparent 70%),
+    radial-gradient(130% 90% at 50% 40%,transparent 50%,rgba(92,58,20,.5) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .24 0 0 0 0 .1 0 0 0 .25 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    radial-gradient(60% 40% at 25% 18%,rgba(255,250,230,.55),transparent 70%);
+  box-shadow:inset 0 0 26px rgba(96,56,18,.55),inset 0 0 6px rgba(60,32,10,.6)}
+.book{padding:52px 26px 34px}
+
+.kicker{font-family:"IM Fell English",serif;font-style:italic;font-size:17px;color:var(--soft);margin:0;text-align:center}
+.num{font-size:60px;line-height:1;color:var(--lacre);text-align:center;margin:0}
+h1{font-size:36px;line-height:1.1;text-align:center;margin:4px 0 22px}
+h2{font-size:29px;line-height:1.15;text-align:center;margin:6px 0 20px}
+.clue{font-family:"IM Fell English",serif;font-size:20px;line-height:1.62;margin:0 0 18px;white-space:pre-line;hyphens:auto}
+.clue::first-letter{font-size:3.4em;float:left;line-height:.82;margin:6px 10px 0 0;color:var(--lacre)}
+.sign{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin:0 0 24px;text-align:right}
+.sign span{font-family:"Pinyon Script",cursive;font-size:34px;line-height:1.1}
+.sign span.long{font-size:25px}
+.sign .wax{width:58px;flex:none;filter:drop-shadow(0 3px 3px rgba(60,20,10,.35))}
+.seal{display:block;width:120px;margin:0 auto 10px;filter:drop-shadow(0 5px 5px rgba(60,20,10,.4))}
+.task{font-style:italic;color:var(--soft);margin:0 0 10px;font-size:17px}
 .row{display:flex;gap:8px}
-input{flex:1;height:52px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);font-size:17px;text-transform:uppercase;letter-spacing:.04em}
-input:focus{outline:none;border-color:var(--red)}
-.btn{height:52px;padding:0 20px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;cursor:pointer}
+input{flex:1;height:52px;padding:0 4px;border:0;border-bottom:2px solid var(--ink);border-radius:0;background:transparent;color:var(--ink);font-weight:500;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
+input::placeholder{color:#8f7a5c;letter-spacing:.02em;text-transform:none;font-style:italic}
+input:focus{outline:none;border-bottom-color:var(--lacre)}
+.btn{height:52px;padding:0 22px;border:0;border-radius:3px;background:var(--lacre);color:#f6e7c6;font-weight:600;font-size:18px;cursor:pointer;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
 .btn:focus-visible,.link:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .btn.wide{width:100%}
-.btn.ghost{background:transparent;color:var(--red);border:2px solid var(--red)}
-.msg{min-height:24px;margin:10px 0 0;font-size:15px;font-weight:600;color:var(--red)}
-.hints{margin-top:18px;border-top:1px dashed var(--line);padding-top:14px}
-.link{background:none;border:0;color:var(--soft);text-decoration:underline;cursor:pointer;padding:10px 0;min-height:44px}
-.hint{background:#f6f1e7;border-radius:10px;padding:10px 12px;margin:8px 0 0;font-size:15px}
-.seal{display:grid;place-items:center;margin:4px auto 18px;width:140px;height:140px}
-.found{font-size:15px;background:#f3ecf8;border-radius:12px;padding:12px 14px;margin:0 0 18px;color:#3f1a5a}
-.sign{font-family:Literata,serif;font-style:italic;text-align:right;color:var(--red);margin:-8px 0 20px;font-size:17px}
-.clue::first-letter{color:#a87b1f}
-.note{font-size:13px;color:rgba(255,255,255,.7);margin:18px 2px 0}
-.foot{display:flex;justify-content:center;margin-top:10px}
-.foot .link{color:rgba(255,255,255,.6)}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;place-items:center;padding:18px}
+.btn.ghost{background:transparent;color:var(--lacre);box-shadow:inset 0 0 0 2px var(--lacre)}
+.msg{min-height:24px;margin:10px 0 0;font-size:16px;font-weight:600;color:var(--lacre)}
+.hints{margin-top:20px}
+.hint{font-family:"IM Fell English",serif;font-style:italic;font-size:18px;margin:0 0 8px;padding-left:16px;border-left:2px solid var(--holly);color:var(--holly)}
+.link{background:none;border:0;color:var(--soft);font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:10px 0;min-height:44px}
+.found{font-family:"IM Fell English",serif;font-size:20px;line-height:1.55;text-align:center;margin:6px 0 24px}
+.final-sign{font-family:"Pinyon Script",cursive;font-size:30px;text-align:right;margin:0}
+.note{font-size:13px;color:var(--mute);margin:18px 2px 0}
+.note:empty{display:none}
+.foot{display:flex;justify-content:center;margin-top:14px}
+.foot .link{color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(5,8,25,.7);display:none;place-items:center;padding:18px}
 .modal.on{display:grid}
-.modal .book{max-width:420px}
+.modal .box{max-width:400px;width:100%;padding:26px 22px;background:var(--paper);border-radius:3px;box-shadow:inset 0 0 22px rgba(96,56,18,.5),0 20px 50px rgba(0,0,0,.6)}
+.modal h2{font-size:26px;margin:0 0 10px}
 .snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.snow b{position:absolute;top:-10px;width:8px;height:8px;border-radius:50%;background:#fff;opacity:.75;animation:fall linear infinite}
+.snow b{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.7;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(105vh)}}
 </style>
 
 <div class="snow" id="snow" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="torn" x="-4%" y="-4%" width="108%" height="108%"><feTurbulence type="fractalNoise" baseFrequency=".032" numOctaves="4" seed="7"/><feDisplacementMap in="SourceGraphic" scale="16" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="torn-b" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="21"/><feDisplacementMap in="SourceGraphic" scale="22" xChannelSelector="R" yChannelSelector="G"/></filter>
+</svg>
 <main class="wrap">
   <div class="top"><span class="brand" id="brand">Carta de los Reyes Magos</span><div class="dots" id="dots" aria-label="Progreso"></div></div>
-  <section class="book" id="book" aria-live="polite"></section>
+  <svg class="star" viewBox="0 0 120 140" aria-hidden="true">
+    <path d="M60 0l5 50 55 10-55 8-5 72-5-72L0 60l55-10z" fill="#e9d29a"/>
+    <path d="M60 30l3 24 20 6-20 6-3 26-3-26-20-6 20-6z" fill="#fff"/>
+  </svg>
+  <div class="page" id="page">
+    <div class="sheet" aria-hidden="true"><div class="burn"></div><div class="paper"></div></div>
+    <section class="book" id="book" aria-live="polite"></section>
+  </div>
   <p class="note" id="note"></p>
   <div class="foot"><button class="link" id="reset">Empezar de nuevo</button></div>
 </main>
 
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mt">
-  <div class="book"><h2 id="mt">¿Empezar desde el principio?</h2><p class="task">Se perderá el progreso guardado en este móvil.</p>
+  <div class="box"><h2 id="mt">¿Empezar desde el principio?</h2><p class="task">Se perderá el progreso guardado en este móvil.</p>
   <div class="row"><button class="btn ghost" id="no">Cancelar</button><button class="btn" id="yes">Sí, reiniciar</button></div></div>
 </div>
 
@@ -152,17 +199,18 @@ let st = { started: false, i: 0, hints: {}, justSolved: false };
 try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && typeof s.i === "number") st = Object.assign(st, s, { justSolved: false }); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
 
-const sealSVG = `<svg class="seal" viewBox="0 0 140 140" aria-hidden="true">
-  <path d="M70 12c10 6 22 2 30 10s4 20 10 30 6 22 0 32-2 22-10 30-20 4-30 10-22 6-32 0-22-2-30-10-4-20-10-30-6-22 0-32 2-22 10-30 20-4 30-10 22-6 32 0z" fill="#3f1a5a" transform="translate(0 4)" opacity=".35"/>
-  <path d="M70 12c10 6 22 2 30 10s4 20 10 30 6 22 0 32-2 22-10 30-20 4-30 10-22 6-32 0-22-2-30-10-4-20-10-30-6-22 0-32 2-22 10-30 20-4 30-10 22-6 32 0z" fill="#5e2a84"/>
-  <circle cx="70" cy="70" r="40" fill="none" stroke="#e7c068" stroke-opacity=".7" stroke-width="2"/>
-  <path d="M70 40l7 20h21l-17 12 6 21-17-13-17 13 6-21-17-12h21z" fill="#e7c068"/>
-  <ellipse cx="50" cy="38" rx="14" ry="6" fill="#fff" opacity=".18" transform="rotate(-25 50 38)"/></svg>`;
+const waxPath = "M50 4c8 0 10 5 17 6s12 1 15 8 0 11 4 17 9 9 8 16-6 9-7 16-1 12-8 15-11 0-17 3-9 9-16 9-10-6-16-8-12-1-16-7-1-11-5-17S2 58 4 50s7-10 8-17 1-12 7-15 11 1 17-3S43 4 50 4z";
+const wax = cls => `<svg class="${cls}" viewBox="0 0 100 100" aria-hidden="true">
+  <defs><radialGradient id="w${cls}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#b8302b"/><stop offset=".6" stop-color="#8a1c1c"/><stop offset="1" stop-color="#5e0f0f"/></radialGradient></defs>
+  <path d="${waxPath}" fill="url(#w${cls})"/>
+  <circle cx="50" cy="50" r="30" fill="none" stroke="#5e0f0f" stroke-width="2.5" opacity=".7"/>
+  <path d="M50 26l5 17 17 7-17 5-5 19-5-19-17-5 17-7z" fill="#6d1414" stroke="#c4473f" stroke-width=".8"/></svg>`;
+const sealSVG = wax("seal");
 
 function dots() {
   $("dots").innerHTML = caps.map((_, k) => `<i class="${k < st.i ? "done" : k === st.i && st.started ? "now" : ""}"></i>`).join("");
 }
-function turn() { const b = $("book"); b.classList.remove("turn"); void b.offsetWidth; b.classList.add("turn"); }
+function turn() { const b = $("page"); b.classList.remove("turn"); void b.offsetWidth; b.classList.add("turn"); }
 
 function render() {
   dots();
@@ -177,15 +225,15 @@ function render() {
     return;
   }
   if (st.i >= total) {
-    b.innerHTML = `${sealSVG}<p class="kicker" style="text-align:center">Carta completada</p>
-      <h1 style="text-align:center">${esc(CONFIG.final.titulo)}</h1>
-      <p class="clue">${esc(CONFIG.final.texto)}</p><p style="text-align:right;font-family:Literata,serif;font-size:19px;margin:0">— ${esc(CONFIG.final.firma)}</p>`;
+    b.innerHTML = `${sealSVG}<p class="kicker">Carta completada</p>
+      <h1>${esc(CONFIG.final.titulo)}</h1>
+      <p class="clue">${esc(CONFIG.final.texto)}</p><p class="final-sign">${esc(CONFIG.final.firma)}</p>`;
     snow(60);
     return;
   }
   if (st.justSolved) {
     const prev = caps[st.i - 1];
-    b.innerHTML = `${sealSVG}<p class="kicker" style="text-align:center">Parte ${roman(st.i - 1)} superada</p>
+    b.innerHTML = `${sealSVG}<p class="kicker">Parte ${roman(st.i - 1)} superada</p>
       ${prev.regalo ? `<p class="found">${esc(prev.regalo)}</p>` : ""}
       <button class="btn wide" id="next">${st.i < total ? "Seguir leyendo" : "Leer el final"}</button>`;
     $("next").onclick = () => { st.justSolved = false; turn(); render(); };
@@ -193,12 +241,12 @@ function render() {
     return;
   }
   const c = caps[st.i], used = st.hints[st.i] || 0;
-  b.innerHTML = `<p class="kicker">Parte</p><div class="num">${roman(st.i)}</div>
+  b.innerHTML = `<p class="num" aria-label="Parte ${roman(st.i)}">${roman(st.i)}</p>
     <h2>${esc(c.titulo)}</h2>
     <p class="clue">${esc(c.pista)}</p>
-    <p class="sign">— ${esc(c.rey)}</p>
+    <div class="sign"><span class="${c.rey.length > 12 ? "long" : ""}">${esc(c.rey)}</span>${wax("wax")}</div>
     <form id="f" autocomplete="off"><p class="task">${esc(c.tarea)}</p>
-      <div class="row"><input id="ans" aria-label="Palabra secreta" placeholder="Palabra secreta" autocapitalize="characters" spellcheck="false">
+      <div class="row"><input id="ans" aria-label="Palabra secreta" placeholder="La palabra secreta" autocapitalize="characters" spellcheck="false">
       <button class="btn" type="submit">Abrir</button></div>
       <p class="msg" id="msg" role="status"></p></form>
     <div class="hints">${(c.ayudas || []).slice(0, used).map(h => `<p class="hint">${esc(h)}</p>`).join("")}
@@ -211,7 +259,7 @@ function render() {
       st.i++; st.justSolved = true; save(); turn(); render(); snow(25);
     } else {
       $("msg").textContent = ["Casi… vuelve a intentarlo.", "Esa no es. ¿Seguro que es ahí?", "Mmm, no. Prueba a pedir una pista."][Math.floor(Math.random() * 3)];
-      b.classList.remove("shake"); void b.offsetWidth; b.classList.add("shake");
+      const pg = $("page"); pg.classList.remove("shake"); void pg.offsetWidth; pg.classList.add("shake");
     }
   };
   const hb = $("hb");
@@ -223,8 +271,8 @@ function snow(n) {
   const s = $("snow");
   for (let k = 0; k < n; k++) {
     const f = document.createElement("b");
-    const size = 4 + Math.random() * 7;
-    f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${4 + Math.random() * 5}s;animation-delay:${Math.random() * 2}s;background:${Math.random() < .2 ? "#e9c46a" : "#fff"}`;
+    const size = 3 + Math.random() * 5;
+    f.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${4 + Math.random() * 5}s;animation-delay:${Math.random() * 2}s;background:${Math.random() < .2 ? "#e9d29a" : "#fff"}`;
     s.appendChild(f);
     setTimeout(() => f.remove(), 12000);
   }

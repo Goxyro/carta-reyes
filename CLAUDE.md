@@ -78,5 +78,12 @@ Escondites ya usados: estantería del salón, dormitorio vacío (contiguo al de 
 
 ## Estilo
 - Tono: carta real, solemne pero divertida; habla a Lucía y a la familia.
-- Diseño: azul noche, púrpura real y oro; tipografías Literata (títulos y texto de la carta) y Figtree (interfaz). Móvil primero, una sola columna.
 - Textos en español de España.
+- Diseño aprobado por Rodrigo el 2026-12-09 («A+B, pergamino bajo la estrella»):
+  - Fondo: cielo nocturno con estrellas (#0b1233 / #1b2758) y la estrella de Belén en oro viejo encima de la hoja.
+  - La hoja: pergamino envejecido (#e8d8b4) con bordes rotos e irregulares y puntas quemadas (la inferior derecha es la más quemada). Se hace con capas `.sheet` > `.burn` + `.paper` y los filtros SVG `#torn` y `#torn-b` (feTurbulence + feDisplacementMap); el contenido va en `#book`, encima, sin deformar.
+  - Colores: tinta sepia #3a2716, lacre #8a1c1c (números, capitular, botón, sellos), acebo #2e4a2b (pistas extra), oro viejo #c8a35a / #e9d29a (cabecera, progreso en rombos).
+  - Tipografías: IM Fell English (carta y títulos), EB Garamond (interfaz), Pinyon Script (solo firmas).
+  - Cada parte lleva la firma manuscrita con un sello de lacre (`wax("wax")`); las pantallas de regalo y final, un lacre grande (`sealSVG`).
+  - Móvil primero, una sola columna.
+- Las maquetas que se compararon (A pergamino, B noche, C postal vintage y A+B) están en `maquetas/` (ignorada en git, no se publica).
