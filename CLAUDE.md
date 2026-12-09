@@ -14,20 +14,22 @@ Regalo de Navidad/Reyes de Rodrigo para su pareja, Lucía. Es una web para móvi
   - `intro`: texto de la portada (`{para}` se sustituye por el nombre).
   - `capitulos`: array de partes. Campos: `rey` (firma), `titulo`, `pista`, `tarea`, `respuestas` (array; la comparación ignora mayúsculas, tildes y signos), `ayudas` (pistas extra que se revelan una a una) y `regalo` (opcional: mensaje al encontrar un regalo).
   - `final`: título, texto y firma del final.
-- El progreso se guarda en `localStorage` con la clave `gymkana-reyes-v2` (si se cambia la estructura, cambiar la clave para que no se mezcle con progreso antiguo).
+- El progreso se guarda en `localStorage` con la clave `gymkana-reyes-v3` (si se cambia la estructura, cambiar la clave para que no se mezcle con progreso antiguo).
 - Botón «Empezar de nuevo» con diálogo propio (no usar alert/confirm).
 
 ## Partes actuales y respuestas
 | Parte | Firma | Título | Respuesta | Dónde / regalo |
 |---|---|---|---|---|
-| I | Melchor | La estrella que guía | PROLOGO | Nota dentro del libro más rojo de la estantería del salón |
-| II | Baltasar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en la habitación vacía |
-| III | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
-| IV | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
-| V | Baltasar | Oro, incienso y… | MIRRA | Pregunta sobre los Reyes Magos |
-| VI | Gaspar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
+| I | Melchor | Un rincón entre libros | RINCON | 🎁 Book nook, en la estantería del salón |
+| II | Baltasar | Oro, incienso y… | MIRRA | Pregunta sobre los Reyes Magos |
+| III | Gaspar | Para escribir y apuntar | TECLA | 🎁 Teclado y ratón, en la habitación vacía |
+| IV | Melchor | El paje real | ESTRELLA | Rodrigo es el paje real: la dice cuando la familia cante un villancico entero |
+| V | Gaspar | Un desierto para tu ratón | MAPA | 🎁 Alfombrilla XXL, en la cochera |
+| VI | Baltasar | Canciones del norte | SUECIA | Pregunta sobre el país de Sabaton |
 | VII | Los tres Reyes | La banda sonora | HISTORIA | 🎁 Vinilo de Sabaton, en la habitación que hace de desván |
 | VIII | Los tres Reyes | Prueba de memoria | 20 DE AGOSTO | Pregunta personal: fecha del aniversario (acepta «20 de agosto», «20/08», «20-8»…). Debe ser siempre la última parte |
+
+Las partes alternan regalo y pregunta.
 
 Escondites disponibles en la casa: habitación vacía, cochera, patio (según el tiempo; no poner ahí el vinilo), armario de la habitación (riesgo de que lo encuentre antes) y la habitación que hace de desván.
 
