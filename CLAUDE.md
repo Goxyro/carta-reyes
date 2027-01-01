@@ -73,7 +73,7 @@ Escondites ya usados: estantería del salón, cochera, baño (ducha), dormitorio
 ## Publicación
 - Repo público https://github.com/Goxyro/carta-reyes con GitHub Pages (rama `main`, raíz). Rodrigo aceptó que sea público y que las respuestas se vean en el código; no quiere cifrado ni hosting privado.
 - URL fija del QR: https://goxyro.github.io/carta-reyes/ (no renombrar el repo o el QR impreso dejará de funcionar).
-- QR para imprimir: `qr-carta.png` / `qr-carta.svg` (ignorados en git). Regenerar: `qrencode -s 32 -m 4 -l M -t SVG -o qr-carta.svg "https://goxyro.github.io/carta-reyes/"`.
+- QR para imprimir: `qr-carta.png` / `qr-carta.svg` (ignorados en git). Regenerar: `qrencode -s 32 -m 4 -l M -t SVG -o qr-carta.svg "https://goxyro.github.io/carta-reyes/"`. PNG a 10 × 10 cm (1184 px, 300 ppp), para WhatsApp: `qrencode -s 32 -m 4 -l M -d 300 -t PNG32 -o qr-carta.png "https://goxyro.github.io/carta-reyes/"`.
 
 ## Pendiente
 - [ ] Revisar o personalizar el texto final (`CONFIG.final`; ahora revela que hubo «un ayudante muy especial»).
